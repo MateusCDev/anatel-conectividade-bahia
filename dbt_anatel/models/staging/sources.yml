@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Camada Bronze com indicadores originais do IBC da Anatel (todos os municípios do Brasil, 2021–2025)."
+    meta:
+      external_location: "../data/bronze/{name}.parquet"
+    tables:
+      - name: ibc_municipios_originais
+        description: "Arquivo IBC_municipios_indicadores_originais.csv (extraído de ibc.zip) convertido para Parquet sem alterações de valores."

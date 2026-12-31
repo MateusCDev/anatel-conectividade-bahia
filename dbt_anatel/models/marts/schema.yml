@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_conectividade_bahia
+    description: "Camada Gold com métricas anuais de conectividade, variações YoY e ranking estadual dos 417 municípios da Bahia (2021–2025)."
+    columns:
+      - name: municipio_ano_id
+        description: "Chave composta única por município e ano (<codigo_municipio>_<ano>)."
+        data_tests:
+          - not_null
+          - unique
+      - name: ano
+        description: "Ano de referência dos indicadores (2021 a 2025)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2021, 2022, 2023, 2024, 2025]
+                quote: false
+      - name: codigo_municipio
+        description: "Código IBGE do município (7 dígitos)."
+        data_tests:
+          - not_null
+      - name: municipio
+        description: "Nome do município com UF."
+        data_tests:
+          - not_null
+      - name: ibc
+        description: "Índice Brasileiro de Conectividade."
+        data_tests:
+          - not_null
+      - name: cobertura_pop_4g5g
+        description: "Proporção da população coberta por 4G/5G (0 a 1)."
+        data_tests:
+          - not_null
+      - name: possui_fibra
+        description: "Indica se o município possui presença de fibra óptica (fibra > 0)."
+        data_tests:
+          - not_null
+      - name: ranking_ibc_ba_ano
+        description: "Posição do município no ranking anual de IBC da Bahia."
+        data_tests:
+          - not_null

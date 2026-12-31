@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# dbt & DuckDB
+*.duckdb
+*.duckdb.wal
+dbt_anatel/target/
+dbt_anatel/logs/
+dbt_anatel/dbt_packages/
+dbt_anatel/.user.yml
